@@ -128,9 +128,9 @@ body {
     <article class="content">
         <form id="search-form">
             <span class="instructions">Show me species that live in 
-                <input type="text" id="there" placeholder="90210" maxlength="7" pattern="[0-9]{5}|[A-Za-z][0-9][A-Za-z]\s[0-9][A-Za-z][0-9]" oninvalid="this.setCustomValidity('Please enter a 5-digit US ZIP code or 7-digit Canadian postal code (XXX XXX).')" oninput="this.setCustomValidity('')" required> 
+                <input type="text" id="there" placeholder="90210" maxlength="7" pattern="[0-9]{5}|[A-Za-z][0-9][A-Za-z]\s?[0-9][A-Za-z][0-9]" oninvalid="this.setCustomValidity('Please enter a 5-digit US ZIP code or 6-digit Canadian postal code (XXX XXX).')" oninput="this.setCustomValidity('')" required> 
                 but not 
-                <input type="text" id="here" placeholder="42069" maxlength="7" pattern="[0-9]{5}|[A-Za-z][0-9][A-Za-z]\s[0-9][A-Za-z][0-9]" oninvalid="this.setCustomValidity('Please enter a 5-digit US ZIP code or 7-digit Canadian postal code (XXX XXX).')" oninput="this.setCustomValidity('')" required>.
+                <input type="text" id="here" placeholder="42069" maxlength="7" pattern="[0-9]{5}|[A-Za-z][0-9][A-Za-z]\s?[0-9][A-Za-z][0-9]" oninvalid="this.setCustomValidity('Please enter a 5-digit US ZIP code or 6-digit Canadian postal code (XXX XXX).')" oninput="this.setCustomValidity('')" required>.
                 <!-- <small>Must be 5-digit US zip codes.</small>  -->
                 <button type="button" class="swap" id="swap">⇄</button>
             </span>
