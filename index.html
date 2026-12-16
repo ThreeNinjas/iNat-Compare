@@ -58,7 +58,7 @@ body {
         input#here,
         input#there,
         input#radius {
-            width: 6ch !important;
+            width: 8ch !important;
             padding-left: 5px;
             padding-right: 5px;
         }
@@ -128,9 +128,9 @@ body {
     <article class="content">
         <form id="search-form">
             <span class="instructions">Show me species that live in 
-                <input type="text" id="there" placeholder="90210" maxlength="5" pattern="[0-9]{5}" oninvalid="this.setCustomValidity('Please enter a 5-digit US ZIP code.')" oninput="this.setCustomValidity('')" required> 
+                <input type="text" id="there" placeholder="90210" maxlength="7" pattern="[0-9]{5}|[A-Za-z][0-9][A-Za-z]\s[0-9][A-Za-z][0-9]" oninvalid="this.setCustomValidity('Please enter a 5-digit US ZIP code.')" oninput="this.setCustomValidity('')" required> 
                 but not 
-                <input type="text" id="here" placeholder="42069" maxlength="5" pattern="[0-9]{5}" oninvalid="this.setCustomValidity('Please enter a 5-digit US ZIP code.')" oninput="this.setCustomValidity('')" required>.
+                <input type="text" id="here" placeholder="42069" maxlength="7" pattern="[0-9]{5}|[A-Za-z][0-9][A-Za-z]\s[0-9][A-Za-z][0-9]" oninvalid="this.setCustomValidity('Please enter a 5-digit US ZIP code.')" oninput="this.setCustomValidity('')" required>.
                 <!-- <small>Must be 5-digit US zip codes.</small>  -->
                 <button type="button" class="swap" id="swap">⇄</button>
             </span>
@@ -233,8 +233,6 @@ body {
             const total = document.getElementById('total');
             const swapButton = document.getElementById('swap'); 
 
-            
-            
             swapButton.addEventListener('click', function (e) {
                 let here = document.getElementById('here');
                 let there = document.getElementById('there');
@@ -256,9 +254,9 @@ body {
                 creatureContainer.innerHTML = '';
                 total.innerHTML = '';
 
-                let here = document.getElementById('here').value;
-                let there = document.getElementById('there').value;
-                let radius = document.getElementById('radius').value || 5;
+                let here = encodeURIComponent(document.getElementById('here').value);
+                let there = encodeURIComponent(document.getElementById('there').value);
+                let radius = encodeURIComponent(document.getElementById('radius').value || 5);
                 let current = document.getElementById('current').checked; 
                 let categories = [...document.querySelectorAll('input[name="categories[]"]:checked')].map(el => el.value).join(',');
 
@@ -299,14 +297,14 @@ body {
                         console.log(currentString); 
                         total.innerHTML = `
                             <h2>
-                                ${creatures.results.length} Species Appear In <a href="${creatures.locales.there.inatLink}" target="_blank">${there}</a> 
-                                But Not In <a href="${creatures.locales.here.inatLink}" target="_blank">${here}</a>
+                                ${creatures.results.length} Species Appear In <a href="${creatures.locales.there.inatLink}" target="_blank">${decodeURIComponent(there)}</a> 
+                                But Not In <a href="${creatures.locales.here.inatLink}" target="_blank">${decodeURIComponent(here)}</a>
                                 ${currentString}
                             </h2>`;
 
                         creatures.results.forEach(creature => {
                             const imageUrl = window.innerWidth >= 768
-                            ? creature.image_url.replace('medium', 'large')
+                            ? creature.image_url?.replace('medium', 'large')
                             : creature.image_url;
                             htmlContent += `
                         <article class="creature">`;
